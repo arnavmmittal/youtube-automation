@@ -1,0 +1,32 @@
+# YouTube Automation Dependencies
+# ================================
+
+# Core
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+
+# AI/Script Generation
+anthropic>=0.40.0
+
+# Voice Generation
+edge-tts>=6.1.10          # Free Microsoft Edge TTS
+elevenlabs>=1.10.0        # Premium ElevenLabs TTS (optional)
+
+# Video Processing
+moviepy>=1.0.3
+Pillow>=10.0.0
+
+# Subtitle Generation
+pysrt>=1.1.2
+
+# Utilities
+requests>=2.31.0
+tqdm>=4.66.0
+
+# Optional: Stock footage download
+# pexels-api>=1.0.0
+
+# Development
+# pytest>=7.4.0
+# black>=23.0.0
+# flake8>=6.0.0

@@ -1,0 +1,122 @@
+# YouTube Automation Configuration
+# ================================
+# Copy this file to config.local.yaml and fill in your API keys
+
+# API Keys (REQUIRED - replace with your actual keys)
+api_keys:
+  claude_api_key: "your-claude-api-key-here"  # Get from: https://console.anthropic.com/
+  elevenlabs_api_key: "your-elevenlabs-api-key-here"  # Get from: https://elevenlabs.io/
+  pexels_api_key: "your-pexels-api-key-here"  # Get from: https://www.pexels.com/api/ (free stock footage)
+
+# Voice Settings
+voice:
+  # ElevenLabs voice settings (premium)
+  elevenlabs:
+    voice_id: "21m00Tcm4TlvDq8ikWAM"  # Rachel - professional female voice
+    model_id: "eleven_monolingual_v1"
+    stability: 0.5
+    similarity_boost: 0.75
+
+  # Edge-TTS settings (free alternative)
+  edge_tts:
+    voice: "en-US-GuyNeural"  # Options: en-US-GuyNeural, en-US-JennyNeural, en-GB-RyanNeural
+    rate: "+0%"  # Speech rate adjustment
+    pitch: "+0Hz"  # Pitch adjustment
+
+  # Which voice engine to use: "elevenlabs" or "edge_tts"
+  engine: "edge_tts"
+
+# Video Settings
+video:
+  resolution:
+    width: 1920
+    height: 1080
+  fps: 30
+  format: "mp4"
+  codec: "libx264"
+  audio_codec: "aac"
+  bitrate: "8M"
+
+  # Subtitle/Caption settings
+  subtitles:
+    enabled: true
+    font: "Arial-Bold"
+    font_size: 60
+    color: "white"
+    stroke_color: "black"
+    stroke_width: 3
+    position: "center"  # center, bottom, top
+    max_chars_per_line: 40
+
+  # Background music
+  background_music:
+    enabled: true
+    volume: 0.15  # 0.0 to 1.0
+    fade_in: 2  # seconds
+    fade_out: 3  # seconds
+
+# Thumbnail Settings
+thumbnail:
+  width: 1280
+  height: 720
+  background_color: "#1a1a2e"
+  text_color: "#ffffff"
+  accent_color: "#e94560"
+  font_size: 80
+  font: "Arial-Bold"
+
+  # Style presets per niche
+  styles:
+    finance:
+      background_color: "#0f3460"
+      accent_color: "#00ff88"
+    motivation:
+      background_color: "#1a1a2e"
+      accent_color: "#ffd700"
+    ai_news:
+      background_color: "#0d1b2a"
+      accent_color: "#00d4ff"
+    facts:
+      background_color: "#2d132c"
+      accent_color: "#ff6b6b"
+
+# Script Generation Settings
+script:
+  # Target video length in seconds
+  target_length: 180  # 3 minutes
+
+  # Words per minute for timing calculations
+  words_per_minute: 150
+
+  # Niche-specific prompts
+  niches:
+    finance:
+      tone: "authoritative, educational, slightly urgent"
+      style: "professional with simple explanations"
+      target_audience: "people looking to improve their financial situation"
+
+    motivation:
+      tone: "inspiring, energetic, empathetic"
+      style: "storytelling with powerful metaphors"
+      target_audience: "people seeking personal growth and success"
+
+    ai_news:
+      tone: "excited, informative, forward-thinking"
+      style: "tech-savvy but accessible"
+      target_audience: "professionals and enthusiasts interested in AI"
+
+    facts:
+      tone: "curious, engaging, surprising"
+      style: "punchy facts with interesting context"
+      target_audience: "curious minds who love learning"
+
+# Output Settings
+output:
+  directory: "output"
+  naming_format: "{topic}_{timestamp}"
+  keep_intermediate_files: false
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/automation.log"
